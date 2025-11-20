@@ -1,0 +1,53 @@
+# Terraform 狀態檔案
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform 目錄
+.terraform/
+.terraform.lock.hcl
+
+# 變數檔案（包含敏感資訊）
+terraform.tfvars
+*.auto.tfvars
+
+# 覆寫檔案
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI 配置檔案
+.terraformrc
+terraform.rc
+
+# 計劃檔案
+*.tfplan
+plan.tfplan
+
+# Crash log 檔案
+crash.log
+crash.*.log
+
+# SSH 金鑰（如果不小心放在此目錄）
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+
+# OCI 配置檔案
+.oci/
+
+# 編輯器與 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# VPN 客戶端配置檔案
+*.ovpn
+
+# 日誌檔案
+*.log

@@ -1,0 +1,47 @@
+#cloud-config
+# OCI VPN Server - Cloud-Init Configuration
+# 此檔案在實例首次啟動時執行，進行基本系統設定
+
+# 系統套件更新與安全性設定
+package_update: true
+package_upgrade: false
+
+# 安裝必要的系統套件
+packages:
+  - curl
+  - wget
+  - ca-certificates
+  - gnupg
+  - ufw
+
+# 設定防火牆規則（使用 UFW）
+runcmd:
+  # 啟用 IP 轉發（VPN 必需）
+  - echo 'net.ipv4.ip_forward=1' >> /etc/sysctl.conf
+  - sysctl -p
+  
+  # 設定 UFW 防火牆
+  - ufw --force enable
+  - ufw allow 22/tcp comment 'SSH'
+  - ufw allow ${openvpn_port}/udp comment 'OpenVPN'
+  - ufw reload
+  
+  # 建立標記檔案表示初始化完成
+  - touch /var/lib/cloud/instance/boot-finished
+  - echo "Cloud-init completed at $(date)" >> /var/log/cloud-init-completion.log
+
+# 系統時區設定
+timezone: Asia/Taipei
+
+# 保留主機名稱設定
+preserve_hostname: false
+
+# 最終訊息
+final_message: |
+  ========================================
+  OCI VPN Server 初始化完成
+  系統已準備好進行 OpenVPN 安裝
+  時間: $TIMESTAMP
+  ========================================
+
+# Made with Bob
